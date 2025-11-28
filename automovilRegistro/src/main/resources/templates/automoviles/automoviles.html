@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administración de automoviles</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container my-2">
+        <h1>Listado de automoviles</h1>
+        <a th:href="@{/nuevoAutomovil}" class="btn btn-primary btn-sm mb-3"> Agregar Automovil</a>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Precio</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="automovil : ${listarAutomoviles}">
+                <td th:text="${automovil.getMarca()}"></td>
+                <td th:text="${automovil.getModelo()}"></td>
+                <td th:text="${automovil.getAnio()}"></td>
+                <td th:text="${automovil.getPrecio()}"></td>
+                <td>
+                    <!--<a th:href="@{/actualizarAutomovil/{id}(id=${automovil.id})}" class="btn btn-primary"> Actualizar </a>-->
+                    <!--<a th:href="@{/eliminarAutomovil/{id}(id=${automovil.id})}" class="btn btn-danger"> Eliminar </a> -->
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
